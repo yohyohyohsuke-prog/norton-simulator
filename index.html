@@ -88,7 +88,7 @@
     </div>
   </div>
 
-  <div class="footer">退会率：1〜24ヶ月目 1%/月　25ヶ月目以降 0.5%/月<br>登録月（申込んだ月）は無料のため0円で計算</div>
+  <div class="footer">退会率：1〜24ヶ月目 1%/月　25ヶ月目以降 0.5%/月</div>
 
 </div>
 <script>
@@ -105,10 +105,9 @@ function buildSurvivalTable(months) {
   return s;
 }
 
-// 登録月（申込んだ月）は無料のため0円。有料になる翌月分から数える（start < m）
 function calcMonthlyAt(m, unitPrice, monthlyAcq, st) {
   let total = 0;
-  for (let start = 0; start < m; start++) total += monthlyAcq * st[m - start] * unitPrice;
+  for (let start = 0; start <= m; start++) total += monthlyAcq * st[m - start] * unitPrice;
   return Math.round(total);
 }
 
@@ -121,7 +120,7 @@ function calcAnnual(m, unitPrice, monthlyAcq, st) {
 function calcLifetimeAll(unitPrice, monthlyAcq, st) {
   return Array.from({length: MONTHS}, (_, m) => {
     let total = 0;
-    for (let start = 0; start < m; start++) total += monthlyAcq * st[m - start] * unitPrice;
+    for (let start = 0; start <= m; start++) total += monthlyAcq * st[m - start] * unitPrice;
     return Math.round(total);
   });
 }
