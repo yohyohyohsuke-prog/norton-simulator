@@ -82,9 +82,9 @@
   <div class="metrics" id="metricsRow"></div>
 
   <div class="section">
-    <div class="section-title">累計報酬推移（継続獲得）</div>
+    <div class="section-title">毎月の報酬の推移（継続獲得）</div>
     <div class="chart-wrap">
-      <canvas id="mainChart" role="img" aria-label="108ヶ月間の継続獲得時累計報酬グラフ"></canvas>
+      <canvas id="mainChart" role="img" aria-label="108ヶ月間の毎月の報酬の推移グラフ"></canvas>
     </div>
   </div>
 
@@ -168,7 +168,7 @@ function update() {
     data: {
       labels: allLabels,
       datasets: [{
-        label: '累計報酬',
+        label: '毎月の報酬',
         data,
         borderColor: '#F5C800',
         backgroundColor: 'rgba(245,200,0,0.08)',
@@ -197,7 +197,7 @@ function update() {
           filter: item => KEY_MONTHS.includes(item.dataIndex + 1),
           callbacks: {
             title: ctx => `${ctx[0].dataIndex + 1}ヶ月`,
-            label: ctx => '累計 ¥' + fmt(ctx.parsed.y) + '　（' + fmtMan(ctx.parsed.y) + '）'
+            label: ctx => 'その月の報酬 ¥' + fmt(ctx.parsed.y) + '　（' + fmtMan(ctx.parsed.y) + '）'
           }
         }
       },
