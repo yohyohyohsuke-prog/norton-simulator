@@ -45,6 +45,7 @@
   .metric .msub { font-size: 11px; color: #888780; margin-top: 6px; padding-top: 6px; border-top: 0.5px solid rgba(255,255,255,0.06); }
   .metric .msub-val { color: #D3D1C7; font-weight: 500; }
   .metric .msub-note { display: block; font-size: 10px; color: #555553; margin-top: 3px; }
+  .metric .msub-note.first { color: #a8a69f; }
   .chart-wrap { position: relative; width: 100%; height: 260px; }
   .footer { text-align: center; font-size: 11px; color: #444441; margin-top: 24px; }
 </style>
@@ -129,7 +130,7 @@ function fmt(n) { return Math.round(n).toLocaleString('ja-JP'); }
 function fmtMan(n) { return Math.round(n / 10000).toLocaleString('ja-JP') + '万円'; }
 
 function getLabel(m) {
-  if (m === 1) return '1ヶ月目時点の単月売上';
+  if (m === 1) return '1ヶ月目に獲得した分の単月売上';
   const year = Math.floor(m / 12);
   return `${m}ヶ月目（${year}年目）時点の単月売上`;
 }
@@ -149,7 +150,11 @@ function update() {
     const monthly = calcMonthlyAt(m - 1, unitPrice, monthlyAcq, st);
     const annual = calcAnnual(m - 1, unitPrice, monthlyAcq, st);
     const isFirst = m === 1;
-    const annualHTML = isFirst ? '' : `
+    const annualHTML = isFirst ? `
+      <div class="msub">
+        ${fmt(monthlyAcq)}件 × ${fmt(unitPrice)}円
+        <span class="msub-note first">※登録月は無料。入るのは翌月分から</span>
+      </div>` : `
       <div class="msub">
         年間 <span class="msub-val">¥${fmt(annual)}</span>
         <span class="msub-note">※直近12ヶ月分の合計</span>
